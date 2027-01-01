@@ -1,0 +1,10 @@
+Started independent postgres:18.7-bookworm container nexus-g04-ci-67189342fca8 with kernel-generated bootstrap password and a dynamic loopback port.
+Docker PostgreSQL healthcheck: healthy
+Workflow bootstrap Bash block exited 0; credential and owner values withheld.
+go vet ./cmd/... ./internal/... -> exit 0
+go test -race -count=1 -v ./cmd/... ./internal/... -> exit 0
+go test -tags=integration -race -count=1 -v -json ./cmd/... ./internal/... -> exit 0
+Verified 16 required PostgreSQL test passes and no skipped tests.
+Package-only PASS feed rejected with exit 1 as expected.
+docker build with a unique rehearsal tag -> exit 0
+Stopped owned container nexus-g04-ci-67189342fca8; Docker --rm removed container and anonymous data volume.

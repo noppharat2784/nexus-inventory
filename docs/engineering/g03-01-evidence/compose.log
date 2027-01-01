@@ -1,0 +1,810 @@
+Disposable project nexus-g03-review-3c0d51473f50, loopback API port 56196
+docker compose -p nexus-g03-review-3c0d51473f50 config --no-env-resolution (exit 0)
+name: nexus-g03-review-3c0d51473f50
+services:
+  api:
+    environment:
+      DATABASE_URL: postgresql://nexus@postgres:5432/nexus?sslmode=disable
+      PGPASSWORD: [redacted]
+    networks:
+      nexus: null
+    build:
+      context: C:\Dev\nexus-crud
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "56196"
+        protocol: tcp
+  postgres:
+    environment:
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD: [redacted]
+      POSTGRES_USER: nexus
+    image: postgres:18.7-bookworm
+    networks:
+      nexus: null
+    volumes:
+      - type: volume
+        source: postgres-data
+        target: /var/lib/postgresql
+        volume: {}
+      - type: bind
+        source: C:\Dev\nexus-crud\sql\001_schema.sql
+        target: /docker-entrypoint-initdb.d/001_schema.sql
+        read_only: true
+        bind: {}
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - 127.0.0.1
+        - -U
+        - nexus
+        - -d
+        - nexus
+      timeout: 3s
+      interval: 2s
+      retries: 20
+networks:
+  nexus:
+    name: nexus-g03-review-3c0d51473f50_nexus
+volumes:
+  postgres-data:
+    name: nexus-g03-review-3c0d51473f50_postgres-data
+docker compose -p nexus-g03-review-3c0d51473f50 -f compose.yaml -f compose.demo.yaml config --no-env-resolution (exit 0)
+name: nexus-g03-review-3c0d51473f50
+services:
+  api:
+    environment:
+      DATABASE_URL: postgresql://nexus@postgres:5432/nexus?sslmode=disable
+      PGPASSWORD: [redacted]
+    networks:
+      nexus: null
+    build:
+      context: C:\Dev\nexus-crud
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 8080
+        published: "56196"
+        protocol: tcp
+  postgres:
+    environment:
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD: [redacted]
+      POSTGRES_USER: nexus
+    image: postgres:18.7-bookworm
+    networks:
+      nexus: null
+    volumes:
+      - type: volume
+        source: postgres-data
+        target: /var/lib/postgresql
+        volume: {}
+      - type: bind
+        source: C:\Dev\nexus-crud\sql\001_schema.sql
+        target: /docker-entrypoint-initdb.d/001_schema.sql
+        read_only: true
+        bind: {}
+      - type: bind
+        source: C:\Dev\nexus-crud\sql\002_seed.sql
+        target: /docker-entrypoint-initdb.d/002_seed.sql
+        read_only: true
+        bind: {}
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - 127.0.0.1
+        - -U
+        - nexus
+        - -d
+        - nexus
+      timeout: 3s
+      interval: 2s
+      retries: 20
+networks:
+  nexus:
+    name: nexus-g03-review-3c0d51473f50_nexus
+volumes:
+  postgres-data:
+    name: nexus-g03-review-3c0d51473f50_postgres-data
+docker compose -p nexus-g03-review-3c0d51473f50 build api (exit 0)
+ Image nexus-g03-review-3c0d51473f50-api Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 523B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 419B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.26.12-bookworm
+#3 DONE 3.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 345B 0.1s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 67.04kB 0.0s done
+#5 DONE 0.1s
+
+#6 [build 1/7] FROM docker.io/library/golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
+#6 resolve docker.io/library/golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 0.0s done
+#6 DONE 0.3s
+
+#6 [build 1/7] FROM docker.io/library/golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
+#6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0B / 32B 0.2s
+#6 sha256:317e66841d1497a248b5052a9eb469260f1e3ed16a8717c0907176749a10cda0 0B / 126B 0.2s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 0B / 67.53MB 0.2s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 0B / 92.77MB 0.2s
+#6 sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 32B / 32B 0.4s done
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 0B / 64.43MB 0.2s
+#6 sha256:317e66841d1497a248b5052a9eb469260f1e3ed16a8717c0907176749a10cda0 126B / 126B 0.7s done
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 0B / 23.87MB 0.2s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 4.19MB / 67.53MB 2.1s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 2.10MB / 23.87MB 1.8s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 4.19MB / 23.87MB 2.6s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 8.39MB / 67.53MB 3.8s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 4.19MB / 64.43MB 3.3s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 6.29MB / 23.87MB 3.3s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 5.24MB / 92.77MB 4.4s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 8.39MB / 23.87MB 3.9s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 10.49MB / 23.87MB 4.4s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 12.58MB / 23.87MB 5.0s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 14.68MB / 23.87MB 5.4s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 12.58MB / 67.53MB 6.3s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 16.78MB / 23.87MB 6.0s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 8.39MB / 64.43MB 6.6s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 18.87MB / 23.87MB 6.5s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 20.97MB / 23.87MB 6.9s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 10.49MB / 92.77MB 7.8s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 23.07MB / 23.87MB 7.4s
+#6 sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 23.87MB / 23.87MB 7.4s done
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 0B / 48.53MB 0.2s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 3.15MB / 48.53MB 1.1s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 6.29MB / 48.53MB 1.5s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 16.78MB / 67.53MB 9.8s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 9.44MB / 48.53MB 2.1s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 12.58MB / 48.53MB 2.6s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 15.73MB / 48.53MB 3.0s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 12.58MB / 64.43MB 11.0s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 18.87MB / 48.53MB 3.6s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 22.02MB / 48.53MB 4.1s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 15.73MB / 92.77MB 12.3s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 25.17MB / 48.53MB 4.5s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 28.31MB / 48.53MB 5.1s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 31.46MB / 48.53MB 5.6s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 34.60MB / 48.53MB 6.0s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 37.75MB / 48.53MB 6.6s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 19.92MB / 67.53MB 14.9s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 40.89MB / 48.53MB 7.2s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 44.04MB / 48.53MB 7.8s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 15.73MB / 64.43MB 16.1s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 47.19MB / 48.53MB 8.6s
+#6 sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 48.53MB / 48.53MB 8.7s done
+#6 extracting sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 20.97MB / 92.77MB 17.4s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 24.12MB / 67.53MB 17.9s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 19.92MB / 64.43MB 18.0s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 26.21MB / 92.77MB 18.9s
+#6 extracting sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033 2.1s done
+#6 extracting sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d
+#6 extracting sha256:947a1ddac05962828b377dd99187238e77dba9c240bdc36c788f0b9d61ad614d 1.0s done
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 28.31MB / 67.53MB 20.3s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 31.46MB / 92.77MB 20.3s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 24.12MB / 64.43MB 20.7s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 36.70MB / 92.77MB 21.6s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 32.51MB / 67.53MB 23.0s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 41.94MB / 92.77MB 23.0s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 28.31MB / 64.43MB 22.8s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 47.19MB / 92.77MB 24.5s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 32.51MB / 64.43MB 24.3s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 36.70MB / 67.53MB 24.9s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 52.43MB / 92.77MB 26.0s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 36.70MB / 64.43MB 25.7s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 40.89MB / 67.53MB 27.2s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 40.89MB / 64.43MB 27.0s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 57.67MB / 92.77MB 27.9s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 45.09MB / 64.43MB 28.2s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 62.91MB / 92.77MB 29.4s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 45.09MB / 67.53MB 29.6s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 49.28MB / 64.43MB 29.4s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 53.48MB / 64.43MB 30.6s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 68.16MB / 92.77MB 31.2s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 49.28MB / 67.53MB 31.5s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 57.67MB / 64.43MB 32.0s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 73.40MB / 92.77MB 32.9s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 53.48MB / 67.53MB 33.2s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 61.87MB / 64.43MB 33.6s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 78.64MB / 92.77MB 34.5s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 57.67MB / 67.53MB 34.8s
+#6 sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 64.43MB / 64.43MB 34.6s done
+#6 extracting sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 61.87MB / 67.53MB 35.9s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 83.89MB / 92.77MB 36.0s
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 66.06MB / 67.53MB 36.9s
+#6 extracting sha256:ed3691e25b330046d75e04544f29e59b59c6b0fd531b884644deae890d083a56 2.3s done
+#6 sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 67.53MB / 67.53MB 37.3s done
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 89.13MB / 92.77MB 37.4s
+#6 sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 92.77MB / 92.77MB 37.8s done
+#6 extracting sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d
+#6 extracting sha256:f7503ebfc5ce2ef092d90c2e69d7e14f036f2626fc30d554c56631d985a2e67d 1.2s done
+#6 DONE 39.3s
+
+#6 [build 1/7] FROM docker.io/library/golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
+#6 extracting sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c
+#6 extracting sha256:c47c3303b1366b81636a10ea5346d0373fdfc43f512a0221b170c41406674d1c 2.0s done
+#6 DONE 41.3s
+
+#6 [build 1/7] FROM docker.io/library/golang:1.26.12-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0
+#6 extracting sha256:317e66841d1497a248b5052a9eb469260f1e3ed16a8717c0907176749a10cda0 0.0s done
+#6 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#6 DONE 41.3s
+
+#7 [build 2/7] WORKDIR /src
+#7 DONE 0.3s
+
+#8 [build 3/7] COPY go.mod go.sum ./
+#8 DONE 0.0s
+
+#9 [build 4/7] RUN go mod download
+#9 DONE 2.4s
+
+#10 [build 5/7] COPY cmd/ cmd/
+#10 DONE 0.0s
+
+#11 [build 6/7] COPY internal/ internal/
+#11 DONE 0.0s
+
+#12 [build 7/7] RUN CGO_ENABLED=0 go build -trimpath -o /out/nexus-api ./cmd/web
+#12 DONE 8.1s
+
+#13 [stage-1 1/2] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#13 DONE 0.0s
+
+#14 [stage-1 2/2] COPY --from=build /out/nexus-api /nexus-api
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.4s done
+#15 exporting manifest sha256:155536a402cc74193ff8f32a41d85c64ede23d9376e393708a37d53ff871f448 done
+#15 exporting config sha256:37f798373bc6bf89bcf5e6158f3f4454133b7f32c35499cf597ef8fd4bec96e1 done
+#15 exporting attestation manifest sha256:af077ed25f8bc69a8118ba2c078be2855dbdb7c012ef396703180c6a55109001 0.0s done
+#15 exporting manifest list sha256:22749ec03eb70d0e04cd230be8ff5d1aaea3106cfb0a30b854e78f3650e05e85 done
+#15 naming to docker.io/library/nexus-g03-review-3c0d51473f50-api:latest done
+#15 unpacking to docker.io/library/nexus-g03-review-3c0d51473f50-api:latest 0.1s done
+#15 DONE 0.5s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image nexus-g03-review-3c0d51473f50-api Built
+docker compose -p nexus-g03-review-3c0d51473f50 up -d --wait --wait-timeout 90 (exit 0)
+ Image postgres:18.7-bookworm Pulling
+ 8eb49a02cbe3 Pulling fs layer 0B
+ 17a25107009a Pulling fs layer 0B
+ 2413dc088e5c Pulling fs layer 0B
+ 2189c7097eed Pulling fs layer 0B
+ 95c5cf0fec37 Pulling fs layer 0B
+ dacb360d567f Pulling fs layer 0B
+ 1f86ac145184 Pulling fs layer 0B
+ 523a4a741981 Pulling fs layer 0B
+ ac36b8154919 Pulling fs layer 0B
+ 9d8670315b69 Pulling fs layer 0B
+ 4f533ded4139 Pulling fs layer 0B
+ b5ca8a349b39 Pulling fs layer 0B
+ 2413dc088e5c Download complete 0B
+ 8eb49a02cbe3 Downloading 1.049MB
+ 8eb49a02cbe3 Download complete 0B
+ 2189c7097eed Download complete 0B
+ 17a25107009a Downloading 1.049MB
+ 17a25107009a Downloading 2.097MB
+ 17a25107009a Downloading 2.097MB
+ 95c5cf0fec37 Download complete 0B
+ 17a25107009a Downloading 3.146MB
+ 17a25107009a Downloading 4.194MB
+ 17a25107009a Downloading 4.194MB
+ 17a25107009a Downloading 5.243MB
+ 17a25107009a Downloading 6.291MB
+ 17a25107009a Downloading 7.34MB
+ 17a25107009a Downloading 7.34MB
+ 17a25107009a Downloading 8.389MB
+ 17a25107009a Downloading 9.437MB
+ 17a25107009a Downloading 9.437MB
+ 17a25107009a Downloading 10.49MB
+ 17a25107009a Downloading 11.53MB
+ 1f86ac145184 Downloading 1.049MB
+ 17a25107009a Downloading 11.53MB
+ 17a25107009a Downloading 12.58MB
+ dacb360d567f Downloading 1.049MB
+ 1f86ac145184 Downloading 1.049MB
+ dacb360d567f Download complete 0B
+ 1f86ac145184 Downloading 1.049MB
+ 17a25107009a Downloading 12.58MB
+ 1f86ac145184 Downloading 1.049MB
+ 17a25107009a Downloading 13.63MB
+ 1f86ac145184 Downloading 2.097MB
+ 17a25107009a Downloading 13.63MB
+ 1f86ac145184 Downloading 2.097MB
+ 17a25107009a Downloading 14.68MB
+ 1f86ac145184 Downloading 3.146MB
+ 17a25107009a Downloading 14.68MB
+ 1f86ac145184 Downloading 3.146MB
+ 17a25107009a Downloading 15.73MB
+ 523a4a741981 Download complete 0B
+ 1f86ac145184 Downloading 4.194MB
+ 17a25107009a Downloading 15.73MB
+ 1f86ac145184 Download complete 0B
+ 17a25107009a Downloading 16.78MB
+ 17a25107009a Downloading 16.78MB
+ 17a25107009a Downloading 17.83MB
+ ac36b8154919 Download complete 0B
+ 17a25107009a Downloading 18.87MB
+ 17a25107009a Downloading 18.87MB
+ 9d8670315b69 Downloading 1.049MB
+ 17a25107009a Downloading 18.87MB
+ 9d8670315b69 Downloading 1.049MB
+ 17a25107009a Downloading 19.92MB
+ 17a25107009a Downloading 19.92MB
+ 9d8670315b69 Downloading 2.097MB
+ 9d8670315b69 Downloading 2.097MB
+ b5ca8a349b39 Download complete 0B
+ 17a25107009a Downloading 19.92MB
+ 17a25107009a Downloading 20.97MB
+ 9d8670315b69 Downloading 3.146MB
+ 9d8670315b69 Downloading 3.146MB
+ 17a25107009a Downloading 20.97MB
+ 17a25107009a Downloading 20.97MB
+ 9d8670315b69 Downloading 4.194MB
+ 9d8670315b69 Downloading 4.194MB
+ 17a25107009a Downloading 20.97MB
+ 17a25107009a Downloading 22.02MB
+ 9d8670315b69 Downloading 4.194MB
+ 17a25107009a Downloading 22.02MB
+ 9d8670315b69 Downloading 5.243MB
+ 17a25107009a Downloading 22.02MB
+ 9d8670315b69 Downloading 5.243MB
+ 9d8670315b69 Downloading 6.291MB
+ 17a25107009a Downloading 23.07MB
+ 17a25107009a Downloading 23.07MB
+ 9d8670315b69 Downloading 6.291MB
+ 17a25107009a Downloading 23.07MB
+ 9d8670315b69 Downloading 7.34MB
+ 17a25107009a Downloading 23.07MB
+ 9d8670315b69 Downloading 8.067MB
+ 9d8670315b69 Download complete 0B
+ 17a25107009a Downloading 24.12MB
+ 17a25107009a Downloading 24.12MB
+ 17a25107009a Downloading 25.17MB
+ 17a25107009a Downloading 26.21MB
+ 4f533ded4139 Downloading 1.049MB
+ 4f533ded4139 Downloading 1.049MB
+ 17a25107009a Downloading 26.21MB
+ 17a25107009a Downloading 27.26MB
+ 4f533ded4139 Downloading 1.049MB
+ 4f533ded4139 Downloading 1.049MB
+ 17a25107009a Downloading 27.26MB
+ 17a25107009a Downloading 27.26MB
+ 4f533ded4139 Downloading 1.049MB
+ 17a25107009a Downloading 28.31MB
+ 4f533ded4139 Downloading 1.049MB
+ 17a25107009a Downloading 28.31MB
+ bdd4998da4d2 Downloading 1.049MB
+ 4f533ded4139 Downloading 1.049MB
+ 17a25107009a Downloading 28.31MB
+ bdd4998da4d2 Downloading 1.049MB
+ 4f533ded4139 Downloading 2.097MB
+ bdd4998da4d2 Downloading 1.049MB
+ 4f533ded4139 Downloading 2.097MB
+ 17a25107009a Downloading 28.31MB
+ bdd4998da4d2 Downloading 2.097MB
+ 4f533ded4139 Downloading 2.097MB
+ 17a25107009a Downloading 29.36MB
+ 17a25107009a Downloading 29.36MB
+ bdd4998da4d2 Downloading 2.097MB
+ 4f533ded4139 Downloading 2.097MB
+ bdd4998da4d2 Downloading 3.146MB
+ 4f533ded4139 Downloading 2.097MB
+ 17a25107009a Downloading 29.36MB
+ 17a25107009a Downloading 30.41MB
+ bdd4998da4d2 Downloading 3.146MB
+ 4f533ded4139 Downloading 2.097MB
+ bdd4998da4d2 Downloading 4.194MB
+ 4f533ded4139 Downloading 2.097MB
+ 17a25107009a Downloading 30.41MB
+ bdd4998da4d2 Downloading 4.194MB
+ 4f533ded4139 Downloading 2.097MB
+ 17a25107009a Downloading 30.41MB
+ bdd4998da4d2 Downloading 4.194MB
+ 4f533ded4139 Downloading 2.097MB
+ 17a25107009a Downloading 31.46MB
+ 17a25107009a Downloading 31.46MB
+ bdd4998da4d2 Downloading 5.243MB
+ 4f533ded4139 Downloading 3.146MB
+ 17a25107009a Downloading 31.46MB
+ bdd4998da4d2 Downloading 5.243MB
+ 4f533ded4139 Downloading 3.146MB
+ 17a25107009a Downloading 31.46MB
+ bdd4998da4d2 Downloading 6.291MB
+ 4f533ded4139 Downloading 3.146MB
+ 17a25107009a Downloading 32.51MB
+ bdd4998da4d2 Download complete 0B
+ 4f533ded4139 Downloading 3.146MB
+ 4f533ded4139 Downloading 3.146MB
+ 17a25107009a Downloading 32.51MB
+ 17a25107009a Downloading 33.55MB
+ 4f533ded4139 Downloading 3.146MB
+ 17a25107009a Downloading 33.55MB
+ 4f533ded4139 Downloading 3.146MB
+ 17a25107009a Downloading 34.6MB
+ 4f533ded4139 Downloading 4.194MB
+ 4f533ded4139 Downloading 4.194MB
+ 17a25107009a Downloading 34.6MB
+ 17a25107009a Downloading 35.65MB
+ 22c84912c12e Download complete 0B
+ 4f533ded4139 Downloading 4.194MB
+ 4f533ded4139 Downloading 4.194MB
+ 17a25107009a Downloading 35.65MB
+ 17a25107009a Downloading 36.7MB
+ 4f533ded4139 Downloading 5.243MB
+ 17a25107009a Downloading 36.7MB
+ 4f533ded4139 Downloading 5.243MB
+ 17a25107009a Downloading 37.75MB
+ 4f533ded4139 Downloading 5.243MB
+ 17a25107009a Downloading 38.8MB
+ 4f533ded4139 Downloading 6.291MB
+ 4f533ded4139 Downloading 6.291MB
+ 17a25107009a Downloading 38.8MB
+ 17a25107009a Downloading 39.85MB
+ 4f533ded4139 Downloading 6.291MB
+ 17a25107009a Downloading 39.85MB
+ 4f533ded4139 Downloading 6.291MB
+ 4f533ded4139 Downloading 7.34MB
+ 17a25107009a Downloading 40.89MB
+ 17a25107009a Downloading 40.89MB
+ 4f533ded4139 Downloading 7.34MB
+ 17a25107009a Downloading 41.94MB
+ 4f533ded4139 Downloading 7.34MB
+ 17a25107009a Downloading 41.94MB
+ 4f533ded4139 Downloading 7.34MB
+ 4f533ded4139 Downloading 8.389MB
+ 17a25107009a Downloading 42.99MB
+ 17a25107009a Downloading 42.99MB
+ 4f533ded4139 Downloading 8.389MB
+ 17a25107009a Downloading 44.04MB
+ 4f533ded4139 Downloading 8.389MB
+ 4f533ded4139 Downloading 8.389MB
+ 17a25107009a Downloading 44.04MB
+ 17a25107009a Downloading 45.09MB
+ 4f533ded4139 Downloading 9.437MB
+ 4f533ded4139 Downloading 9.437MB
+ 17a25107009a Downloading 46.14MB
+ 17a25107009a Downloading 46.14MB
+ 4f533ded4139 Downloading 9.437MB
+ 17a25107009a Downloading 47.19MB
+ 4f533ded4139 Downloading 10.49MB
+ 17a25107009a Downloading 47.19MB
+ 4f533ded4139 Downloading 10.49MB
+ 17a25107009a Downloading 48.23MB
+ 4f533ded4139 Downloading 10.49MB
+ 17a25107009a Downloading 48.23MB
+ 4f533ded4139 Downloading 10.49MB
+ 17a25107009a Downloading 49.28MB
+ 4f533ded4139 Downloading 11.53MB
+ 17a25107009a Downloading 49.28MB
+ 4f533ded4139 Downloading 11.53MB
+ 17a25107009a Downloading 50.33MB
+ 4f533ded4139 Downloading 11.53MB
+ 4f533ded4139 Downloading 12.58MB
+ 17a25107009a Downloading 50.33MB
+ 17a25107009a Downloading 51.38MB
+ 4f533ded4139 Downloading 12.58MB
+ 17a25107009a Downloading 51.38MB
+ 4f533ded4139 Downloading 12.58MB
+ 4f533ded4139 Downloading 12.58MB
+ 17a25107009a Downloading 52.43MB
+ 4f533ded4139 Downloading 12.58MB
+ 17a25107009a Downloading 52.43MB
+ 17a25107009a Downloading 53.48MB
+ 4f533ded4139 Downloading 13.63MB
+ 17a25107009a Downloading 53.48MB
+ 4f533ded4139 Downloading 13.63MB
+ 17a25107009a Downloading 53.48MB
+ 4f533ded4139 Downloading 13.63MB
+ 4f533ded4139 Downloading 13.63MB
+ 17a25107009a Downloading 53.48MB
+ 17a25107009a Downloading 54.53MB
+ 4f533ded4139 Downloading 14.68MB
+ 4f533ded4139 Downloading 14.68MB
+ 17a25107009a Downloading 55.57MB
+ 4f533ded4139 Downloading 14.68MB
+ 17a25107009a Downloading 55.57MB
+ 4f533ded4139 Downloading 15.73MB
+ 17a25107009a Downloading 56.62MB
+ 17a25107009a Downloading 56.62MB
+ 4f533ded4139 Downloading 15.73MB
+ 4f533ded4139 Downloading 15.73MB
+ 17a25107009a Downloading 56.62MB
+ 4f533ded4139 Downloading 15.73MB
+ 17a25107009a Downloading 57.67MB
+ 17a25107009a Downloading 57.67MB
+ 4f533ded4139 Downloading 16.78MB
+ 17a25107009a Downloading 58.72MB
+ 4f533ded4139 Downloading 16.78MB
+ 17a25107009a Downloading 58.72MB
+ 4f533ded4139 Downloading 16.78MB
+ 17a25107009a Downloading 59.77MB
+ 4f533ded4139 Downloading 16.78MB
+ 4f533ded4139 Downloading 17.83MB
+ 17a25107009a Downloading 59.77MB
+ 17a25107009a Downloading 59.77MB
+ 4f533ded4139 Downloading 17.83MB
+ 17a25107009a Downloading 60.82MB
+ 4f533ded4139 Downloading 17.83MB
+ 17a25107009a Downloading 60.82MB
+ 4f533ded4139 Downloading 17.83MB
+ 4f533ded4139 Downloading 18.87MB
+ 17a25107009a Downloading 61.87MB
+ 4f533ded4139 Downloading 18.87MB
+ 17a25107009a Downloading 61.87MB
+ 4f533ded4139 Downloading 18.87MB
+ 17a25107009a Downloading 62.91MB
+ 17a25107009a Downloading 62.91MB
+ 4f533ded4139 Downloading 18.87MB
+ 17a25107009a Downloading 62.91MB
+ 4f533ded4139 Downloading 19.92MB
+ 4f533ded4139 Downloading 19.92MB
+ 17a25107009a Downloading 63.96MB
+ 4f533ded4139 Downloading 19.92MB
+ 17a25107009a Downloading 63.96MB
+ 4f533ded4139 Downloading 20.97MB
+ 17a25107009a Downloading 65.01MB
+ 17a25107009a Downloading 65.01MB
+ 4f533ded4139 Downloading 20.97MB
+ 17a25107009a Downloading 66.06MB
+ 4f533ded4139 Downloading 20.97MB
+ 17a25107009a Downloading 66.06MB
+ 4f533ded4139 Downloading 20.97MB
+ 17a25107009a Downloading 67.11MB
+ 4f533ded4139 Downloading 22.02MB
+ 17a25107009a Downloading 67.11MB
+ 4f533ded4139 Downloading 22.02MB
+ 4f533ded4139 Downloading 22.02MB
+ 17a25107009a Downloading 67.11MB
+ 17a25107009a Downloading 68.16MB
+ 4f533ded4139 Downloading 23.07MB
+ 17a25107009a Downloading 68.16MB
+ 4f533ded4139 Downloading 23.07MB
+ 17a25107009a Downloading 69.21MB
+ 4f533ded4139 Downloading 23.07MB
+ 17a25107009a Downloading 69.21MB
+ 4f533ded4139 Downloading 24.12MB
+ 17a25107009a Downloading 69.21MB
+ 4f533ded4139 Downloading 24.12MB
+ 17a25107009a Downloading 70.25MB
+ 4f533ded4139 Downloading 24.12MB
+ 4f533ded4139 Downloading 25.17MB
+ 17a25107009a Downloading 70.25MB
+ 17a25107009a Downloading 71.3MB
+ 4f533ded4139 Downloading 25.17MB
+ 4f533ded4139 Downloading 25.17MB
+ 17a25107009a Downloading 71.3MB
+ 17a25107009a Downloading 71.3MB
+ 4f533ded4139 Downloading 25.17MB
+ 4f533ded4139 Downloading 25.17MB
+ 17a25107009a Downloading 71.3MB
+ 17a25107009a Downloading 72.35MB
+ 4f533ded4139 Downloading 26.21MB
+ 17a25107009a Downloading 72.35MB
+ 4f533ded4139 Downloading 26.21MB
+ 17a25107009a Downloading 72.35MB
+ 4f533ded4139 Downloading 26.21MB
+ 4f533ded4139 Downloading 27.26MB
+ 17a25107009a Downloading 73.4MB
+ 4f533ded4139 Downloading 27.26MB
+ 17a25107009a Downloading 73.4MB
+ 17a25107009a Downloading 74.45MB
+ 4f533ded4139 Downloading 28.25MB
+ 4f533ded4139 Download complete 0B
+ 17a25107009a Downloading 74.45MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 75.5MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 76.55MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 76.55MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 77.59MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 78.64MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 78.64MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 79.69MB
+ 4f533ded4139 Extracting 1B
+ 17a25107009a Downloading 80.74MB
+ 1f86ac145184 Extracting 1B
+ b5ca8a349b39 Pull complete 0B
+ 4f533ded4139 Pull complete 0B
+ 17a25107009a Downloading 80.74MB
+ 1f86ac145184 Extracting 1B
+ 17a25107009a Downloading 81.79MB
+ 8eb49a02cbe3 Pull complete 0B
+ 1f86ac145184 Pull complete 0B
+ 9d8670315b69 Extracting 1B
+ 17a25107009a Downloading 82.84MB
+ 9d8670315b69 Extracting 1B
+ 17a25107009a Downloading 82.84MB
+ 9d8670315b69 Extracting 1B
+ 17a25107009a Downloading 84.93MB
+ 9d8670315b69 Extracting 1B
+ 17a25107009a Downloading 84.93MB
+ dacb360d567f Extracting 1B
+ 9d8670315b69 Pull complete 0B
+ 17a25107009a Downloading 85.98MB
+ 95c5cf0fec37 Pull complete 0B
+ dacb360d567f Pull complete 0B
+ 523a4a741981 Pull complete 0B
+ 17a25107009a Downloading 87.03MB
+ 17a25107009a Downloading 88.08MB
+ 17a25107009a Downloading 89.13MB
+ 17a25107009a Downloading 90.18MB
+ 17a25107009a Downloading 91.23MB
+ 17a25107009a Downloading 91.23MB
+ 17a25107009a Downloading 93.32MB
+ 17a25107009a Downloading 93.32MB
+ 17a25107009a Downloading 94.37MB
+ 17a25107009a Downloading 95.42MB
+ 17a25107009a Downloading 96.47MB
+ 17a25107009a Downloading 97.52MB
+ 17a25107009a Downloading 98.57MB
+ 17a25107009a Downloading 98.57MB
+ 17a25107009a Downloading 99.61MB
+ 17a25107009a Downloading 100.7MB
+ 17a25107009a Downloading 101.7MB
+ 17a25107009a Downloading 102.8MB
+ 17a25107009a Downloading 103.8MB
+ 17a25107009a Downloading 103.8MB
+ 17a25107009a Downloading 104.9MB
+ 17a25107009a Downloading 105.9MB
+ 17a25107009a Downloading 107MB
+ 17a25107009a Downloading 108MB
+ 17a25107009a Downloading 108MB
+ 17a25107009a Downloading 109.1MB
+ 17a25107009a Downloading 110.1MB
+ 17a25107009a Downloading 111.1MB
+ 17a25107009a Downloading 112.2MB
+ 17a25107009a Downloading 113.2MB
+ 17a25107009a Downloading 114.3MB
+ 17a25107009a Downloading 114.3MB
+ 17a25107009a Downloading 115.3MB
+ 17a25107009a Downloading 116.4MB
+ 17a25107009a Downloading 117.4MB
+ 17a25107009a Downloading 118.5MB
+ 17a25107009a Downloading 119.5MB
+ 17a25107009a Downloading 120.3MB
+ 17a25107009a Downloading 120.3MB
+ 17a25107009a Download complete 0B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 1B
+ 17a25107009a Extracting 2B
+ 17a25107009a Extracting 2B
+ 17a25107009a Extracting 2B
+ 17a25107009a Extracting 2B
+ 17a25107009a Extracting 2B
+ 2413dc088e5c Pull complete 0B
+ 2189c7097eed Pull complete 0B
+ ac36b8154919 Pull complete 0B
+ 17a25107009a Pull complete 0B
+ Image postgres:18.7-bookworm Pulled
+ Volume nexus-g03-review-3c0d51473f50_postgres-data Creating
+ Network nexus-g03-review-3c0d51473f50_nexus Creating
+ Volume nexus-g03-review-3c0d51473f50_postgres-data Created
+ Network nexus-g03-review-3c0d51473f50_nexus Created
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Creating
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Created
+ Container nexus-g03-review-3c0d51473f50-api-1 Creating
+ Container nexus-g03-review-3c0d51473f50-api-1 Created
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Starting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Started
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Waiting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Healthy
+ Container nexus-g03-review-3c0d51473f50-api-1 Starting
+ Container nexus-g03-review-3c0d51473f50-api-1 Started
+ Container nexus-g03-review-3c0d51473f50-api-1 Waiting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Waiting
+ Container nexus-g03-review-3c0d51473f50-api-1 Healthy
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Healthy
+docker compose -p nexus-g03-review-3c0d51473f50 ps (exit 0)
+NAME                                       IMAGE                               COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+nexus-g03-review-3c0d51473f50-api-1        nexus-g03-review-3c0d51473f50-api   "/nexus-api"             api        4 seconds ago   Up 1 second              127.0.0.1:56196->8080/tcp
+nexus-g03-review-3c0d51473f50-postgres-1   postgres:18.7-bookworm              "docker-entrypoint.s…"   postgres   4 seconds ago   Up 3 seconds (healthy)   5432/tcp
+docker compose -p nexus-g03-review-3c0d51473f50 exec -T postgres psql -U nexus -d nexus -v ON_ERROR_STOP=1 -c SHOW server_version; SHOW data_directory; SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY 1; (exit 0)
+        server_version
+-------------------------------
+ 18.7 (Debian 18.7-1.pgdg12+5)
+(1 row)
+
+        data_directory
+-------------------------------
+ /var/lib/postgresql/18/docker
+(1 row)
+
+    tablename
+-----------------
+ products
+ reservations
+ stock_movements
+ tenants
+(4 rows)
+
+GET /healthz -> 200 {"status":"ok"}
+
+docker inspect API runtime uid:gid -> 65532:65532 (exit 0)
+POST /api/tenants -> 201, fixture ID 1
+GET /api/tenants -> 200, found fixture ID 1
+docker compose -p nexus-g03-review-3c0d51473f50 stop postgres (exit 0)
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Stopping
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Stopped
+GET /healthz -> 503 {"status":"unavailable"}
+
+docker compose -p nexus-g03-review-3c0d51473f50 start postgres (exit 0)
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Starting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Started
+GET /healthz -> 200 {"status":"ok"}
+
+docker compose -p nexus-g03-review-3c0d51473f50 up -d --force-recreate --wait --wait-timeout 90 (exit 0)
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Recreate
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Recreated
+ Container nexus-g03-review-3c0d51473f50-api-1 Recreate
+ Container nexus-g03-review-3c0d51473f50-api-1 Recreated
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Starting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Started
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Waiting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Healthy
+ Container nexus-g03-review-3c0d51473f50-api-1 Starting
+ Container nexus-g03-review-3c0d51473f50-api-1 Started
+ Container nexus-g03-review-3c0d51473f50-api-1 Waiting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Waiting
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Healthy
+ Container nexus-g03-review-3c0d51473f50-api-1 Healthy
+GET /healthz -> 200 {"status":"ok"}
+
+GET /api/tenants -> 200, found fixture ID 1
+Live checks completed successfully.
+docker compose -p nexus-g03-review-3c0d51473f50 down (exit 0)
+ Container nexus-g03-review-3c0d51473f50-api-1 Stopping
+ Container nexus-g03-review-3c0d51473f50-api-1 Stopped
+ Container nexus-g03-review-3c0d51473f50-api-1 Removing
+ Container nexus-g03-review-3c0d51473f50-api-1 Removed
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Stopping
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Stopped
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Removing
+ Container nexus-g03-review-3c0d51473f50-postgres-1 Removed
+ Network nexus-g03-review-3c0d51473f50_nexus Removing
+ Network nexus-g03-review-3c0d51473f50_nexus Removed
+Retained volume nexus-g03-review-3c0d51473f50_postgres-data for exact project identity.

@@ -1,0 +1,9 @@
+Vite Windows loopback: VITE_DATA_SOURCE=mock, npm run dev -- --host 127.0.0.1 --port 64315 --strictPort (direct Vite entry point)
+PASS mock: /products rendered Keyboard from mock inventory; no /api/products request.
+PASS browser runtime: no uncaught page errors; Chrome 159.0.8154.113
+Disposable PostgreSQL 18.7 and Go API healthy in nexus-g0502r-4ba2273691.
+PASS disposable API: /healthz HTTP 200; product fixture created with HTTP 201.
+Vite Windows loopback: VITE_DATA_SOURCE=api, npm run dev -- --host 127.0.0.1 --port 49589 --strictPort (direct Vite entry point)
+PASS live: Vite /api/products proxy returned HTTP 200 with the disposable database fixture; React rendered it.
+PASS browser runtime: no uncaught page errors; Chrome 159.0.8154.113
+Removed disposable project containers, network and verified task-owned data volume.
