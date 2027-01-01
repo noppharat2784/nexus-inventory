@@ -36,7 +36,7 @@ export function ReservationsPage() {
         title="Reservations"
       />
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
-        Only RESERVED reservations hold stock. Full PostgreSQL concurrency verification is scheduled in Gate 02.
+        Only RESERVED reservations hold stock. COMMITTED reservations deduct actual stock, while RELEASED reservations free reserved stock without deducting inventory.
       </div>
       {actionError ? <ErrorState message={actionError} /> : null}
       {formOpen ? (
