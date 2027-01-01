@@ -32,40 +32,51 @@ export function ReservationsPage() {
     <>
       <PageHeader
         action={<Button disabled={products.length === 0} icon="plus" onClick={() => { setEditing(null); setFormOpen(true) }}>Add reservation</Button>}
-        description="Manage basic reservation records. V1 is not concurrency-safe or overselling-safe."
+        description="Manage reservations under Model B lifecycle rules. COMMITTED and RELEASED are immutable terminal states."
         title="Reservations"
       />
       <div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
-        Reservation records are for CRUD learning only and do not guarantee product availability.
+        Only RESERVED reservations hold stock. Full PostgreSQL concurrency verification is scheduled in Gate 02.
       </div>
       {actionError ? <ErrorState message={actionError} /> : null}
       {formOpen ? (
-        <FormPanel description="Quantity must be greater than zero." title={editing ? 'Edit reservation' : 'Add reservation'}>
+        <FormPanel description="New reservations start as RESERVED. Committing deducts stock and records an OUT movement." title={editing ? 'Edit reservation' : 'Add reservation'}>
           <ReservationForm key={editing?.reservation_id ?? 'new'} initialValue={editing} onCancel={closeForm} onSubmit={saveReservation} products={products} />
         </FormPanel>
       ) : null}
 
       {reservations.length === 0 ? (
-        <EmptyState action={products.length > 0 ? <Button onClick={() => setFormOpen(true)}>Add reservation</Button> : null} description="Create a basic reservation record for a product." title="No reservations yet" />
+        <EmptyState action={products.length > 0 ? <Button onClick={() => setFormOpen(true)}>Add reservation</Button> : null} description="Create a reservation record for a product." title="No reservations yet" />
       ) : (
         <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="hidden grid-cols-[120px_1fr_1fr_80px_130px_190px] gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-bold uppercase tracking-wide text-slate-500 md:grid">
             <span>ID</span><span>Product</span><span>Tenant</span><span>Qty</span><span>Status</span><span>Actions</span>
           </div>
           <div className="divide-y divide-slate-100">
-            {reservations.map((reservation) => (
-              <article className="grid gap-4 px-5 py-5 md:grid-cols-[120px_1fr_1fr_80px_130px_190px] md:items-center md:py-4" key={reservation.reservation_id}>
-                <p className="font-bold text-slate-950">#{reservation.reservation_id}</p>
-                <p className="font-semibold">{reservation.product_name}</p>
-                <p className="text-sm text-slate-600"><span className="mr-2 text-xs font-bold uppercase text-slate-400 md:hidden">Tenant</span>{reservation.tenant_name}</p>
-                <p className="text-sm"><span className="mr-2 text-xs font-bold uppercase text-slate-400 md:hidden">Qty</span>{reservation.reserved_qty}</p>
-                <div><StatusBadge status={reservation.status} /></div>
-                <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3 md:border-0 md:pt-0">
-                  <Button onClick={() => { setEditing(reservation); setFormOpen(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }} variant="ghost">Edit</Button>
-                  <Button onClick={() => removeReservation(reservation)} variant="danger">Delete</Button>
-                </div>
-              </article>
-            ))}
+            {reservations.map((reservation) => {
+              const isReserved = reservation.status === 'RESERVED'
+              const isReleased = reservation.status === 'RELEASED'
+              return (
+                <article className="grid gap-4 px-5 py-5 md:grid-cols-[120px_1fr_1fr_80px_130px_190px] md:items-center md:py-4" key={reservation.reservation_id}>
+                  <p className="font-bold text-slate-950">#{reservation.reservation_id}</p>
+                  <p className="font-semibold">{reservation.product_name}</p>
+                  <p className="text-sm text-slate-600"><span className="mr-2 text-xs font-bold uppercase text-slate-400 md:hidden">Tenant</span>{reservation.tenant_name}</p>
+                  <p className="text-sm"><span className="mr-2 text-xs font-bold uppercase text-slate-400 md:hidden">Qty</span>{reservation.reserved_qty}</p>
+                  <div><StatusBadge status={reservation.status} /></div>
+                  <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3 md:border-0 md:pt-0">
+                    {isReserved ? (
+                      <Button onClick={() => { setEditing(reservation); setFormOpen(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }} variant="ghost">Edit</Button>
+                    ) : null}
+                    {isReleased ? (
+                      <Button onClick={() => removeReservation(reservation)} variant="danger">Delete</Button>
+                    ) : null}
+                    {!isReserved && !isReleased ? (
+                      <span className="self-center text-xs text-slate-400">Locked</span>
+                    ) : null}
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </section>
       )}

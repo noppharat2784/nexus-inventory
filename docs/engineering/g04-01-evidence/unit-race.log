@@ -1,0 +1,213 @@
+=== RUN   TestClassifyPGError
+=== RUN   TestClassifyPGError/duplicate_SKU_on_product_create_->_409
+=== RUN   TestClassifyPGError/duplicate_SKU_on_product_update_->_409
+=== RUN   TestClassifyPGError/missing_tenant_FK_on_product_create_->_404
+=== RUN   TestClassifyPGError/missing_product_FK_on_reservation_create_->_404
+=== RUN   TestClassifyPGError/missing_product_FK_on_stock_movement_create_->_404
+=== RUN   TestClassifyPGError/delete_referenced_tenant_->_409
+=== RUN   TestClassifyPGError/delete_referenced_product_->_409
+=== RUN   TestClassifyPGError/unexpected_pg_error_falls_back_to_500
+=== RUN   TestClassifyPGError/non-pg_error_falls_back_to_500
+--- PASS: TestClassifyPGError (0.00s)
+    --- PASS: TestClassifyPGError/duplicate_SKU_on_product_create_->_409 (0.00s)
+    --- PASS: TestClassifyPGError/duplicate_SKU_on_product_update_->_409 (0.00s)
+    --- PASS: TestClassifyPGError/missing_tenant_FK_on_product_create_->_404 (0.00s)
+    --- PASS: TestClassifyPGError/missing_product_FK_on_reservation_create_->_404 (0.00s)
+    --- PASS: TestClassifyPGError/missing_product_FK_on_stock_movement_create_->_404 (0.00s)
+    --- PASS: TestClassifyPGError/delete_referenced_tenant_->_409 (0.00s)
+    --- PASS: TestClassifyPGError/delete_referenced_product_->_409 (0.00s)
+    --- PASS: TestClassifyPGError/unexpected_pg_error_falls_back_to_500 (0.00s)
+    --- PASS: TestClassifyPGError/non-pg_error_falls_back_to_500 (0.00s)
+=== RUN   TestHTTPValidationWithoutDB
+=== RUN   TestHTTPValidationWithoutDB/invalid_product_id_0
+=== RUN   TestHTTPValidationWithoutDB/invalid_product_id_negative
+=== RUN   TestHTTPValidationWithoutDB/invalid_reservation_id_0
+=== RUN   TestHTTPValidationWithoutDB/invalid_reservation_id_negative
+=== RUN   TestHTTPValidationWithoutDB/invalid_tenant_id_0
+=== RUN   TestHTTPValidationWithoutDB/product_update_explicit_null_actual_stock
+=== RUN   TestHTTPValidationWithoutDB/product_update_explicit_null_tenant_id
+=== RUN   TestHTTPValidationWithoutDB/reservation_create_missing_status
+=== RUN   TestHTTPValidationWithoutDB/reservation_create_unrecognized_status
+=== RUN   TestHTTPValidationWithoutDB/reservation_create_COMMITTED_rejected_with_409
+=== RUN   TestHTTPValidationWithoutDB/reservation_create_RELEASED_rejected_with_409
+=== RUN   TestHTTPValidationWithoutDB/reservation_update_malformed_json
+=== RUN   TestHTTPValidationWithoutDB/reservation_update_unrecognized_status
+=== RUN   TestHTTPValidationWithoutDB/stock_movement_invalid_type
+--- PASS: TestHTTPValidationWithoutDB (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/invalid_product_id_0 (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/invalid_product_id_negative (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/invalid_reservation_id_0 (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/invalid_reservation_id_negative (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/invalid_tenant_id_0 (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/product_update_explicit_null_actual_stock (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/product_update_explicit_null_tenant_id (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/reservation_create_missing_status (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/reservation_create_unrecognized_status (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/reservation_create_COMMITTED_rejected_with_409 (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/reservation_create_RELEASED_rejected_with_409 (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/reservation_update_malformed_json (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/reservation_update_unrecognized_status (0.00s)
+    --- PASS: TestHTTPValidationWithoutDB/stock_movement_invalid_type (0.00s)
+=== RUN   TestHealthHandler
+=== RUN   TestHealthHandler/ready
+=== RUN   TestHealthHandler/unavailable
+--- PASS: TestHealthHandler (0.00s)
+    --- PASS: TestHealthHandler/ready (0.00s)
+    --- PASS: TestHealthHandler/unavailable (0.00s)
+=== RUN   TestHealthHandlerTimeout
+--- PASS: TestHealthHandlerTimeout (0.02s)
+=== RUN   TestDecodeJSONObject
+=== RUN   TestDecodeJSONObject/object
+=== RUN   TestDecodeJSONObject/whitespace
+=== RUN   TestDecodeJSONObject/empty_body
+=== RUN   TestDecodeJSONObject/malformed_object
+=== RUN   TestDecodeJSONObject/second_object
+=== RUN   TestDecodeJSONObject/second_null
+=== RUN   TestDecodeJSONObject/trailing_garbage
+=== RUN   TestDecodeJSONObject/null
+=== RUN   TestDecodeJSONObject/array
+=== RUN   TestDecodeJSONObject/scalar
+--- PASS: TestDecodeJSONObject (0.00s)
+    --- PASS: TestDecodeJSONObject/object (0.00s)
+    --- PASS: TestDecodeJSONObject/whitespace (0.00s)
+    --- PASS: TestDecodeJSONObject/empty_body (0.00s)
+    --- PASS: TestDecodeJSONObject/malformed_object (0.00s)
+    --- PASS: TestDecodeJSONObject/second_object (0.00s)
+    --- PASS: TestDecodeJSONObject/second_null (0.00s)
+    --- PASS: TestDecodeJSONObject/trailing_garbage (0.00s)
+    --- PASS: TestDecodeJSONObject/null (0.00s)
+    --- PASS: TestDecodeJSONObject/array (0.00s)
+    --- PASS: TestDecodeJSONObject/scalar (0.00s)
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/products_{}
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/products_garbage
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/products/1_{}
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/products/1_garbage
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/tenants_{}
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/tenants_garbage
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/tenants/1_{}
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/tenants/1_garbage
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/reservations_{}
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/reservations_garbage
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/reservations/1_{}
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/reservations/1_garbage
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/stock-movements_{}
+=== RUN   TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/stock-movements_garbage
+--- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/products_{} (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/products_garbage (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/products/1_{} (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/products/1_garbage (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/tenants_{} (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/tenants_garbage (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/tenants/1_{} (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/tenants/1_garbage (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/reservations_{} (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/reservations_garbage (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/reservations/1_{} (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/PUT/api/reservations/1_garbage (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/stock-movements_{} (0.00s)
+    --- PASS: TestHTTPRejectsTrailingJSONBeforeDatabase/POST/api/stock-movements_garbage (0.00s)
+=== RUN   TestHTTPInputBoundaries
+=== RUN   TestHTTPInputBoundaries/POST/negative_stock
+=== RUN   TestHTTPInputBoundaries/POST/stock_overflow
+=== RUN   TestHTTPInputBoundaries/POST/fractional_stock
+=== RUN   TestHTTPInputBoundaries/POST/SKU_too_long
+=== RUN   TestHTTPInputBoundaries/POST/product_name_too_long
+=== RUN   TestHTTPInputBoundaries/POST/price_rounding_overflow
+=== RUN   TestHTTPInputBoundaries/POST/price_above_maximum
+=== RUN   TestHTTPInputBoundaries/POST/tenant_name_too_long
+=== RUN   TestHTTPInputBoundaries/PUT/negative_stock
+=== RUN   TestHTTPInputBoundaries/PUT/stock_overflow
+=== RUN   TestHTTPInputBoundaries/PUT/fractional_stock
+=== RUN   TestHTTPInputBoundaries/PUT/SKU_too_long
+=== RUN   TestHTTPInputBoundaries/PUT/product_name_too_long
+=== RUN   TestHTTPInputBoundaries/PUT/price_rounding_overflow
+=== RUN   TestHTTPInputBoundaries/PUT/price_above_maximum
+=== RUN   TestHTTPInputBoundaries/PUT/tenant_name_too_long
+--- PASS: TestHTTPInputBoundaries (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/negative_stock (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/stock_overflow (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/fractional_stock (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/SKU_too_long (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/product_name_too_long (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/price_rounding_overflow (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/price_above_maximum (0.00s)
+    --- PASS: TestHTTPInputBoundaries/POST/tenant_name_too_long (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/negative_stock (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/stock_overflow (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/fractional_stock (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/SKU_too_long (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/product_name_too_long (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/price_rounding_overflow (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/price_above_maximum (0.00s)
+    --- PASS: TestHTTPInputBoundaries/PUT/tenant_name_too_long (0.00s)
+=== RUN   TestInputBoundaryValuesAccepted
+--- PASS: TestInputBoundaryValuesAccepted (0.00s)
+=== RUN   TestUnexpectedDatabaseFailureRemains500
+2027/01/01 16:50:20 create_product: :  (SQLSTATE 22003)
+--- PASS: TestUnexpectedDatabaseFailureRemains500 (0.00s)
+PASS
+ok  	github.com/noppharat2784/nexus-crud/cmd/web	3.545s
+?   	github.com/noppharat2784/nexus-crud/internal/database	[no test files]
+=== RUN   TestUpdateProductInput_ProtectedFieldPresence
+=== RUN   TestUpdateProductInput_ProtectedFieldPresence/omitted_protected_fields
+=== RUN   TestUpdateProductInput_ProtectedFieldPresence/explicit_null_protected_fields
+=== RUN   TestUpdateProductInput_ProtectedFieldPresence/explicit_zero_actual_stock_conflicts_with_positive_current_stock
+=== RUN   TestUpdateProductInput_ProtectedFieldPresence/matching_legacy_tenant_id_and_actual_stock_are_accepted
+=== RUN   TestUpdateProductInput_ProtectedFieldPresence/different_tenant_id_returns_ErrTenantImmutable
+--- PASS: TestUpdateProductInput_ProtectedFieldPresence (0.00s)
+    --- PASS: TestUpdateProductInput_ProtectedFieldPresence/omitted_protected_fields (0.00s)
+    --- PASS: TestUpdateProductInput_ProtectedFieldPresence/explicit_null_protected_fields (0.00s)
+    --- PASS: TestUpdateProductInput_ProtectedFieldPresence/explicit_zero_actual_stock_conflicts_with_positive_current_stock (0.00s)
+    --- PASS: TestUpdateProductInput_ProtectedFieldPresence/matching_legacy_tenant_id_and_actual_stock_are_accepted (0.00s)
+    --- PASS: TestUpdateProductInput_ProtectedFieldPresence/different_tenant_id_returns_ErrTenantImmutable (0.00s)
+PASS
+ok  	github.com/noppharat2784/nexus-crud/internal/product	1.933s
+=== RUN   TestIsValidStatus
+--- PASS: TestIsValidStatus (0.00s)
+=== RUN   TestValidateCreateStatus
+--- PASS: TestValidateCreateStatus (0.00s)
+=== RUN   TestValidateUpdateTransition
+=== RUN   TestValidateUpdateTransition/RESERVED_quantity_update_allowed
+=== RUN   TestValidateUpdateTransition/RESERVED_to_COMMITTED_with_same_qty_allowed
+=== RUN   TestValidateUpdateTransition/RESERVED_to_RELEASED_with_same_qty_allowed
+=== RUN   TestValidateUpdateTransition/RESERVED_to_COMMITTED_with_qty_change_rejected
+=== RUN   TestValidateUpdateTransition/RESERVED_to_RELEASED_with_qty_change_rejected
+=== RUN   TestValidateUpdateTransition/repeated_commit_rejected
+=== RUN   TestValidateUpdateTransition/COMMITTED_to_RESERVED_rejected
+=== RUN   TestValidateUpdateTransition/COMMITTED_to_RELEASED_rejected
+=== RUN   TestValidateUpdateTransition/RELEASED_to_RESERVED_rejected
+=== RUN   TestValidateUpdateTransition/RELEASED_to_COMMITTED_rejected
+=== RUN   TestValidateUpdateTransition/product_reassignment_rejected
+--- PASS: TestValidateUpdateTransition (0.00s)
+    --- PASS: TestValidateUpdateTransition/RESERVED_quantity_update_allowed (0.00s)
+    --- PASS: TestValidateUpdateTransition/RESERVED_to_COMMITTED_with_same_qty_allowed (0.00s)
+    --- PASS: TestValidateUpdateTransition/RESERVED_to_RELEASED_with_same_qty_allowed (0.00s)
+    --- PASS: TestValidateUpdateTransition/RESERVED_to_COMMITTED_with_qty_change_rejected (0.00s)
+    --- PASS: TestValidateUpdateTransition/RESERVED_to_RELEASED_with_qty_change_rejected (0.00s)
+    --- PASS: TestValidateUpdateTransition/repeated_commit_rejected (0.00s)
+    --- PASS: TestValidateUpdateTransition/COMMITTED_to_RESERVED_rejected (0.00s)
+    --- PASS: TestValidateUpdateTransition/COMMITTED_to_RELEASED_rejected (0.00s)
+    --- PASS: TestValidateUpdateTransition/RELEASED_to_RESERVED_rejected (0.00s)
+    --- PASS: TestValidateUpdateTransition/RELEASED_to_COMMITTED_rejected (0.00s)
+    --- PASS: TestValidateUpdateTransition/product_reassignment_rejected (0.00s)
+=== RUN   TestCanDelete
+--- PASS: TestCanDelete (0.00s)
+PASS
+ok  	github.com/noppharat2784/nexus-crud/internal/reservation	1.857s
+=== RUN   TestCreateInputValidation
+=== RUN   TestCreateInputValidation/invalid_product_id
+=== RUN   TestCreateInputValidation/negative_product_id
+=== RUN   TestCreateInputValidation/zero_quantity
+=== RUN   TestCreateInputValidation/negative_quantity
+=== RUN   TestCreateInputValidation/invalid_movement_type
+--- PASS: TestCreateInputValidation (0.00s)
+    --- PASS: TestCreateInputValidation/invalid_product_id (0.00s)
+    --- PASS: TestCreateInputValidation/negative_product_id (0.00s)
+    --- PASS: TestCreateInputValidation/zero_quantity (0.00s)
+    --- PASS: TestCreateInputValidation/negative_quantity (0.00s)
+    --- PASS: TestCreateInputValidation/invalid_movement_type (0.00s)
+PASS
+ok  	github.com/noppharat2784/nexus-crud/internal/stockmovement	2.757s
+?   	github.com/noppharat2784/nexus-crud/internal/tenant	[no test files]

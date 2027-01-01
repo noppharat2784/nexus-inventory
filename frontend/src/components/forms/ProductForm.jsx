@@ -11,6 +11,7 @@ const initialForm = {
 }
 
 export function ProductForm({ initialValue, tenants, onCancel, onSubmit }) {
+  const isEditing = Boolean(initialValue)
   const [values, setValues] = useState(() =>
     initialValue
       ? {
@@ -32,11 +33,13 @@ export function ProductForm({ initialValue, tenants, onCancel, onSubmit }) {
 
   const validate = () => {
     const nextErrors = {}
-    if (!values.tenant_id) nextErrors.tenant_id = 'Tenant is required.'
+    if (!isEditing && !values.tenant_id) nextErrors.tenant_id = 'Tenant is required.'
     if (!values.sku.trim()) nextErrors.sku = 'SKU is required.'
     if (!values.product_name.trim()) nextErrors.product_name = 'Product name is required.'
     if (values.price === '' || Number(values.price) < 0) nextErrors.price = 'Price must be 0 or more.'
-    if (values.actual_stock === '' || Number(values.actual_stock) < 0) nextErrors.actual_stock = 'Stock must be 0 or more.'
+    if (!isEditing && (values.actual_stock === '' || Number(values.actual_stock) < 0)) {
+      nextErrors.actual_stock = 'Stock must be 0 or more.'
+    }
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
   }
@@ -46,7 +49,14 @@ export function ProductForm({ initialValue, tenants, onCancel, onSubmit }) {
     if (!validate()) return
     setSubmitting(true)
     try {
-      await onSubmit(values)
+      const payload = isEditing
+        ? {
+            sku: values.sku,
+            product_name: values.product_name,
+            price: values.price,
+          }
+        : values
+      await onSubmit(payload)
     } finally {
       setSubmitting(false)
     }
@@ -56,7 +66,7 @@ export function ProductForm({ initialValue, tenants, onCancel, onSubmit }) {
     <form className="space-y-5" onSubmit={handleSubmit}>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Field error={errors.tenant_id} label="Tenant">
-          <select className={inputClass} onChange={update('tenant_id')} value={values.tenant_id}>
+          <select className={inputClass} disabled={isEditing} onChange={update('tenant_id')} value={values.tenant_id}>
             <option value="">Select tenant</option>
             {tenants.map((tenant) => <option key={tenant.tenant_id} value={tenant.tenant_id}>{tenant.tenant_name}</option>)}
           </select>
@@ -71,9 +81,14 @@ export function ProductForm({ initialValue, tenants, onCancel, onSubmit }) {
           <input className={inputClass} min="0" onChange={update('price')} step="0.01" type="number" value={values.price} />
         </Field>
         <Field error={errors.actual_stock} label="Stock">
-          <input className={inputClass} min="0" onChange={update('actual_stock')} step="1" type="number" value={values.actual_stock} />
+          <input className={inputClass} disabled={isEditing} min="0" onChange={update('actual_stock')} step="1" type="number" value={values.actual_stock} />
         </Field>
       </div>
+      {isEditing ? (
+        <p className="text-xs text-slate-500">
+          Tenant cannot be reassigned. Adjust stock through Stock Movements.
+        </p>
+      ) : null}
       <div className="flex flex-wrap justify-end gap-3">
         <Button onClick={onCancel} variant="secondary">Cancel</Button>
         <Button disabled={submitting} type="submit">{submitting ? 'Saving…' : 'Save product'}</Button>

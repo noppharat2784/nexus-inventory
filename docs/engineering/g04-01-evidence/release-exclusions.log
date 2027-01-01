@@ -1,0 +1,15 @@
+git check-ignore --no-index, matched paths:
+.env
+frontend/.env
+frontend/.env.local
+.pgpass
+private.key
+credentials.json
+pgdata/base/1
+dumps/local.sql
+fixtures/local.dump
+frontend/node_modules/x
+frontend/dist/index.html
+G04-01_SOURCE_REVIEW.zip
+git ls-files -ci --exclude-standard: no matches
+Both .env.example templates eligible (check-ignore exit 1).

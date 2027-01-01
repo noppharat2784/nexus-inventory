@@ -1,0 +1,108 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18.7-bookworm
+        env:
+          POSTGRES_DB: nexus_g02_test
+          POSTGRES_USER: nexus_g02_test
+          # The Linux kernel supplies an ephemeral initial password before steps run.
+          POSTGRES_PASSWORD_FILE: /proc/sys/kernel/random/uuid
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U nexus_g02_test -d nexus_g02_test"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 25
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Vet
+        run: go vet ./cmd/... ./internal/...
+
+      - name: Unit tests with race detection
+        run: go test -race -count=1 -v ./cmd/... ./internal/...
+
+      - name: Initialize isolated integration database
+        shell: bash
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+          POSTGRES_PORT: ${{ job.services.postgres.ports['5432'] }}
+        run: |
+          [[ -n "$POSTGRES_CONTAINER" && "$POSTGRES_PORT" =~ ^[0-9]+$ ]]
+          owner="$(openssl rand -hex 16)"
+          password="$(openssl rand -hex 24)"
+          url="postgresql://nexus_g02_test:${password}@127.0.0.1:${POSTGRES_PORT}/nexus_g02_test?sslmode=disable"
+          printf '::add-mask::%s\n' "$password" "$owner" "$url"
+
+          # Use the socket inside this job's service container. The production
+          # test helper verifies the new role credentials and marker over TCP.
+          docker exec -i "$POSTGRES_CONTAINER" psql -X -q -v ON_ERROR_STOP=1 \
+            -U nexus_g02_test -d nexus_g02_test <<SQL
+          ALTER ROLE nexus_g02_test PASSWORD '$password';
+          COMMENT ON DATABASE nexus_g02_test IS 'nexus-g02:$owner';
+          SQL
+          printf 'TEST_DATABASE_URL=%s\nTEST_DATABASE_OWNER=%s\n' "$url" "$owner" >> "$GITHUB_ENV"
+
+      - name: PostgreSQL integration tests with race detection
+        shell: bash
+        run: |
+          results="$RUNNER_TEMP/nexus-integration.jsonl"
+          go test -tags=integration -race -count=1 -v -json ./cmd/... ./internal/... | tee "$results"
+
+          # Assert individual test events so missing tagged tests fail the job.
+          python3 - "$results" <<'PY'
+          import json
+          import sys
+
+          required = {
+              "TestPostgresReadiness/fixtures,_ledger_and_invariant",
+              "TestPostgresModelBSeed",
+              "TestPostgresReservationLifecycle",
+              "TestPostgresConstraintErrorMapping",
+              "TestPostgresProductInputCompatibility",
+              "TestPostgresTransactionRollback/ReservationCommitInsert",
+              "TestPostgresTransactionRollback/StockMovementInsert",
+              "TestPostgresTransactionRollback/PreCommitResponseRead",
+              "TestPostgresTransactionRollback/CancellationReleasesProductLock",
+              "TestPostgresConcurrentReservationCapacity",
+              "TestPostgresConcurrentReservationTransitions/CommitCommit",
+              "TestPostgresConcurrentReservationTransitions/CommitRelease",
+              "TestPostgresConcurrentCrossOperations/ReservationCreateVsStockOut",
+              "TestPostgresConcurrentCrossOperations/QuantityUpdateVsReservationCreate",
+              "TestPostgresConcurrentCrossOperations/ProductDeleteVsReservationCreate",
+              "TestPostgresConcurrentCrossOperations/StockInOutAndMetadata",
+              "TestPostgresHealthEndpoint",
+          }
+          passed, skipped = set(), set()
+          with open(sys.argv[1], encoding="utf-8") as results:
+              for line in results:
+                  event = json.loads(line)
+                  test = event.get("Test")
+                  if test and event["Action"] == "skip":
+                      skipped.add(test)
+                  if event["Action"] == "pass" and event.get("Package") == "github.com/noppharat2784/nexus-crud/cmd/web":
+                      passed.add(test)
+          if required - passed or skipped:
+              sys.exit(f"Missing passes: {sorted(required - passed)}; skipped: {sorted(skipped)}")
+          print(f"Verified {len(required)} required PostgreSQL test passes and no skipped tests.")
+          PY
+
+      - name: Build API image
+        run: docker build --tag nexus-api:ci .

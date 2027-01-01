@@ -1,0 +1,35 @@
+name: nexus-g03
+services:
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://nexus@postgres:5432/nexus?sslmode=disable
+      PGPASSWORD: ${NEXUS_DB_PASSWORD:?Set NEXUS_DB_PASSWORD for this development project}
+    ports:
+      - "127.0.0.1:${NEXUS_API_PORT:-8080}:8080"
+    networks: [nexus]
+
+  postgres:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_USER: nexus
+      POSTGRES_DB: nexus
+      POSTGRES_PASSWORD: ${NEXUS_DB_PASSWORD:?Set NEXUS_DB_PASSWORD for this development project}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./sql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "nexus", "-d", "nexus"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    networks: [nexus]
+
+networks:
+  nexus:
+
+volumes:
+  postgres-data:

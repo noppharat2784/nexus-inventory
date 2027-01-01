@@ -86,11 +86,9 @@ export const inventoryApi = {
         return request(
             `/api/products/${productId}`,
             jsonRequest('PUT', {
-                tenant_id: Number(values.tenant_id),
                 sku: values.sku.trim(),
                 product_name: values.product_name.trim(),
                 price: Number(values.price),
-                actual_stock: Number(values.actual_stock),
             }),
         )
     },

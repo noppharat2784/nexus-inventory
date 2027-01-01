@@ -1,7 +1,22 @@
 .env
+.env.*
+!.env.example
+.pgpass
+credentials.json
+*.pem
+*.key
+*.dump
+*.backup
+*.sql.gz
+*.sql.dump
+pgdata/
+dumps/
+backups/
+*_SOURCE_REVIEW.zip
 *.exe
 tmp/
 .DS_Store
 
-frontend/node_modules/
-frontend/dist/
+node_modules/
+dist/
+build/
