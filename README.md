@@ -17,7 +17,7 @@ The application uses Go's `net/http`, pgx v5, PostgreSQL, and a React frontend b
 
 ### How reservation correctness works
 
-`available_stock = actual_stock âˆ’ SUM(reserved_qty for RESERVED reservations)`
+`available_stock = actual_stock − SUM(reserved_qty for RESERVED reservations)`
 
 | State | Effect |
 | --- | --- |
@@ -69,9 +69,9 @@ The base configuration initializes [the schema](sql/001_schema.sql) on an empty 
 
 | Resource | Methods |
 | --- | --- |
-| `/api/tenants` Â· `/api/tenants/{id}` | Collection GET, POST Â· Item PUT, DELETE |
-| `/api/products` Â· `/api/products/{id}` | Collection GET, POST Â· Item GET, PUT, DELETE |
-| `/api/reservations` Â· `/api/reservations/{id}` | Collection GET, POST Â· Item GET, PUT, DELETE |
+| `/api/tenants` · `/api/tenants/{id}` | Collection GET, POST · Item PUT, DELETE |
+| `/api/products` · `/api/products/{id}` | Collection GET, POST · Item GET, PUT, DELETE |
+| `/api/reservations` · `/api/reservations/{id}` | Collection GET, POST · Item GET, PUT, DELETE |
 | `/api/stock-movements` | GET, POST |
 | `/healthz` | GET |
 
